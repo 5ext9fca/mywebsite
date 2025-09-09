@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>上传</h1>
+      
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <ul class=flashes>
+      {% for message in messages %}
+        <li>{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}
+
+<form id="file-upload">
+  <div class="mb-3">
+    <input class="form-control" type="file" name="file">
+    <input class="form-control" type="text" name="filename" placeholder="文件名(可选)">
+    <input class="form-control" type="text" name="password" placeholder="密码">
+  </div>
+    <button class="btn btn-primary" type="submit">上传</button>
+</form>
+
+<script src="/static/js/file_upload.js"></script>
+
+{% endblock %}
